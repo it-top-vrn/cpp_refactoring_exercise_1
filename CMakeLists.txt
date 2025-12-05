@@ -4,4 +4,9 @@ project(university)
 set(CMAKE_CXX_STANDARD 20)
 
 add_executable(university main.cpp
-        Date.h)
+        Date.h
+	Person.h
+	Teacher.h
+		Student.h
+		Assessment.h
+)

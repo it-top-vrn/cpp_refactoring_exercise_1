@@ -17,7 +17,11 @@ public:
     Teacher(const string& last_name, const string& first_name, Date* date_of_birth, Sex sex, const string& faculty)
         : Person(last_name, first_name, date_of_birth, sex),
           _faculty(faculty) {
-        _subjects = new vector<string>();
+        _subjects = new vector<string>;
+    }
+    Teacher(const Teacher& teacher):Person(teacher) {
+        _subjects = teacher._subjects;
+        _faculty = teacher._faculty;
     }
 
     ~Teacher() {
@@ -30,8 +34,8 @@ public:
         _subjects->push_back(subject);
     }
 
-    vector<string>* get_subjects() const {
-        return _subjects;
+    vector <string>* get_subjects() const {
+        return new _subjects;
     }
 
     string get_faculty() const {
